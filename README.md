@@ -8,19 +8,19 @@ Dutch address autocomplete for the WooCommerce checkout, powered by the [Geoto](
 - Fails open: if Geoto is unavailable, orders are never blocked
 - HPOS compatible, PHP 7.4+, WordPress 6.6+, WooCommerce 9.9+
 
-The plugin is distributed through [WordPress.org](https://wordpress.org/plugins/geoto-postcode-check/); `readme.txt` is the user-facing documentation.
+The plugin is distributed through [WordPress.org](https://wordpress.org/plugins/geoto-postcode-check-for-woocommerce/); `readme.txt` is the user-facing documentation.
 
 ## Development
 
 ```bash
 # Link into a local WordPress install
-ln -s "$PWD" /path/to/wordpress/wp-content/plugins/geoto-postcode-check
+ln -s "$PWD" /path/to/wordpress/wp-content/plugins/geoto-postcode-check-for-woocommerce
 
 # Point the plugin at a local or sandbox Geoto API (e.g. in a mu-plugin)
 add_filter( 'geoto_pc_api_base_url', fn () => 'http://localhost:8000/api/v1' );
 ```
 
-Translations: `wp i18n make-pot . languages/geoto-postcode-check.pot`, then update `languages/geoto-postcode-check-nl_NL.po` and run `wp i18n make-mo languages`.
+Translations: `wp i18n make-pot . languages/geoto-postcode-check-for-woocommerce.pot`, then update `languages/geoto-postcode-check-for-woocommerce-nl_NL.po` and run `wp i18n make-mo languages`.
 
 ### Hooks
 

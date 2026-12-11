@@ -85,8 +85,8 @@ class Geoto_PC_Address {
 			return new WP_Error(
 				'geoto_address_not_found',
 				'shipping' === $label
-					? __( 'The shipping address does not exist. Please check the postcode, house number and addition.', 'geoto-postcode-check' )
-					: __( 'The billing address does not exist. Please check the postcode, house number and addition.', 'geoto-postcode-check' )
+					? __( 'The shipping address does not exist. Please check the postcode, house number and addition.', 'geoto-postcode-check-for-woocommerce' )
+					: __( 'The billing address does not exist. Please check the postcode, house number and addition.', 'geoto-postcode-check-for-woocommerce' )
 			);
 		}
 
