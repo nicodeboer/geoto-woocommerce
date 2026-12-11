@@ -1,0 +1,20 @@
+name: Deploy to WordPress.org
+
+# Publishes a tagged release to the plugin's SVN repository on WordPress.org.
+# Needs the repository secrets SVN_USERNAME and SVN_PASSWORD (the WordPress.org
+# account that owns the plugin) and only works once the plugin has been approved.
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: geoto-postcode-check

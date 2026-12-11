@@ -1,0 +1,37 @@
+.geoto-pc-status {
+	margin: -0.25em 0 1em;
+	font-size: 0.875em;
+	line-height: 1.4;
+}
+
+.geoto-pc-status[data-kind="busy"] {
+	opacity: 0.7;
+}
+
+.geoto-pc-status[data-kind="found"]::before {
+	content: "✓ ";
+	color: #2e7d32;
+}
+
+.geoto-pc-status[data-kind="error"] {
+	color: #b3261e;
+}
+
+.geoto-pc-status[data-kind="warning"] {
+	color: #8a5300;
+}
+
+.geoto-pc-locked {
+	background-color: rgba(0, 0, 0, 0.04) !important;
+	cursor: not-allowed;
+}
+
+.geoto-pc-edit {
+	white-space: nowrap;
+}
+
+/* Block checkout: the status line sits under the address form. */
+.wc-block-components-address-form .geoto-pc-status {
+	flex: 0 0 100%;
+	margin: 0.5em 0 0;
+}

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Lint PHP
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+
+  checks:
+    name: JavaScript and metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: for f in assets/js/*.js; do node --check "$f"; done
+      - name: Versions match
+        run: |
+          header=$(sed -n 's/^ \* Version: *//p' geoto-postcode-check.php)
+          constant=$(sed -n "s/^define( 'GEOTO_PC_VERSION', '\(.*\)' );/\1/p" geoto-postcode-check.php)
+          stable=$(sed -n 's/^Stable tag: *//p' readme.txt)
+          echo "header=$header constant=$constant stable=$stable"
+          test "$header" = "$constant" && test "$header" = "$stable"

@@ -1,0 +1,152 @@
+# Copyright (C) 2026 Geoto
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-11T00:39:44+00:00\n"
+"Project-Id-Version: Geoto Postcode Check for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/geoto-postcode-check\n"
+"X-Domain: geoto-postcode-check\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: geoto-postcode-check.php:3
+msgid "Geoto Postcode Check for WooCommerce"
+msgstr "Geoto Postcode Check voor WooCommerce"
+
+#. Plugin URI of the plugin
+#: geoto-postcode-check.php:4
+msgid "https://geoto.nl/woocommerce"
+msgstr ""
+
+#. Description of the plugin
+#: geoto-postcode-check.php:5
+msgid "Dutch address autocomplete for the WooCommerce checkout: customers enter postcode and house number, Geoto fills in street and city from the official BAG register."
+msgstr "Automatisch adres aanvullen in de WooCommerce-checkout: klanten vullen postcode en huisnummer in, Geoto vult straat en plaats aan uit de officiële BAG."
+
+#. Author of the plugin
+#: geoto-postcode-check.php:10
+msgid "Geoto"
+msgstr ""
+
+#. Author URI of the plugin
+#: geoto-postcode-check.php:11
+msgid "https://geoto.nl"
+msgstr ""
+
+#: includes/class-geoto-pc-address.php:88
+msgid "The shipping address does not exist. Please check the postcode, house number and addition."
+msgstr "Het verzendadres bestaat niet. Controleer de postcode, het huisnummer en de toevoeging."
+
+#: includes/class-geoto-pc-address.php:89
+msgid "The billing address does not exist. Please check the postcode, house number and addition."
+msgstr "Het factuuradres bestaat niet. Controleer de postcode, het huisnummer en de toevoeging."
+
+#: includes/class-geoto-pc-blocks-checkout.php:66
+#: includes/class-geoto-pc-classic-checkout.php:47
+msgid "House number"
+msgstr "Huisnummer"
+
+#: includes/class-geoto-pc-blocks-checkout.php:85
+#: includes/class-geoto-pc-classic-checkout.php:57
+msgid "Addition"
+msgstr "Toevoeging"
+
+#: includes/class-geoto-pc-blocks-checkout.php:114
+msgid "Please enter a valid house number."
+msgstr "Vul een geldig huisnummer in."
+
+#: includes/class-geoto-pc-integration.php:20
+msgid "Geoto Postcode Check"
+msgstr ""
+
+#. translators: %s: link to geoto.nl
+#: includes/class-geoto-pc-integration.php:23
+#, php-format
+msgid "Fill in Dutch street and city from postcode and house number, using the official BAG register. Get a free API key at %s."
+msgstr "Vul Nederlandse straat en plaats aan op basis van postcode en huisnummer, uit de officiële BAG. Vraag een gratis API-sleutel aan op %s."
+
+#: includes/class-geoto-pc-integration.php:41
+msgid "Enable"
+msgstr "Inschakelen"
+
+#: includes/class-geoto-pc-integration.php:43
+msgid "Look up Dutch addresses at checkout"
+msgstr "Nederlandse adressen opzoeken in de checkout"
+
+#: includes/class-geoto-pc-integration.php:47
+msgid "API key"
+msgstr "API-sleutel"
+
+#: includes/class-geoto-pc-integration.php:50
+msgid "The key is set with the GEOTO_API_KEY constant in wp-config.php and overrides this field."
+msgstr "De sleutel is ingesteld met de constante GEOTO_API_KEY in wp-config.php en gaat voor dit veld."
+
+#: includes/class-geoto-pc-integration.php:51
+msgid "Your Geoto API key (starts with geo_live_ or geo_test_). It stays on your server and is never sent to the browser."
+msgstr "Je Geoto API-sleutel (begint met geo_live_ of geo_test_). Hij blijft op je server en gaat nooit naar de browser."
+
+#: includes/class-geoto-pc-integration.php:56
+msgid "Lock street and city"
+msgstr "Straat en plaats vergrendelen"
+
+#: includes/class-geoto-pc-integration.php:58
+msgid "Make street and city read-only once the address is found"
+msgstr "Straat en plaats alleen-lezen maken zodra het adres gevonden is"
+
+#: includes/class-geoto-pc-integration.php:59
+msgid "Customers can still unlock them with an \"Edit address manually\" link."
+msgstr "Klanten kunnen ze nog vrijgeven met de link \"Adres handmatig aanpassen\"."
+
+#: includes/class-geoto-pc-integration.php:63
+msgid "Block unknown addresses"
+msgstr "Onbekende adressen weigeren"
+
+#: includes/class-geoto-pc-integration.php:65
+msgid "Refuse orders with a Dutch address that does not exist"
+msgstr "Bestellingen weigeren met een Nederlands adres dat niet bestaat"
+
+#: includes/class-geoto-pc-integration.php:66
+msgid "When Geoto cannot be reached or your credits run out, orders are always accepted."
+msgstr "Als Geoto niet bereikbaar is of je credits op zijn, worden bestellingen altijd geaccepteerd."
+
+#. translators: %s: error code from the Geoto API
+#: includes/class-geoto-pc-integration.php:92
+#, php-format
+msgid "Geoto did not accept the request (%s). Check the API key and your credits."
+msgstr "Geoto weigerde het verzoek (%s). Controleer de API-sleutel en je credits."
+
+#: includes/class-geoto-pc-plugin.php:65
+msgid "Settings"
+msgstr "Instellingen"
+
+#: includes/class-geoto-pc-plugin.php:86
+msgid "Geoto Postcode Check is almost ready: add your free Geoto API key to start filling in Dutch addresses automatically."
+msgstr "Geoto Postcode Check is bijna klaar: voeg je gratis Geoto API-sleutel toe om Nederlandse adressen automatisch aan te vullen."
+
+#: includes/class-geoto-pc-plugin.php:88
+msgid "Add API key"
+msgstr "API-sleutel toevoegen"
+
+#: includes/class-geoto-pc-plugin.php:102
+msgid "Looking up address…"
+msgstr "Adres opzoeken…"
+
+#: includes/class-geoto-pc-plugin.php:103
+msgid "We could not find this address. Please check the postcode and house number."
+msgstr "We kunnen dit adres niet vinden. Controleer de postcode en het huisnummer."
+
+#: includes/class-geoto-pc-plugin.php:104
+msgid "The address could not be checked right now. Please fill in street and city yourself."
+msgstr "Het adres kan nu niet gecontroleerd worden. Vul straat en plaats zelf in."
+
+#: includes/class-geoto-pc-plugin.php:105
+msgid "Edit address manually"
+msgstr "Adres handmatig aanpassen"
