@@ -63,7 +63,7 @@ class Geoto_PC_Blocks_Checkout {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'                => self::NUMBER,
-				'label'             => __( 'House number', 'geoto-postcode-check-for-woocommerce' ),
+				'label'             => __( 'House number', 'geoto-postcode-check' ),
 				'location'          => 'address',
 				'type'              => 'text',
 				'required'          => self::country_rule( true ),
@@ -82,7 +82,7 @@ class Geoto_PC_Blocks_Checkout {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'                => self::SUFFIX,
-				'label'             => __( 'Addition', 'geoto-postcode-check-for-woocommerce' ),
+				'label'             => __( 'Addition', 'geoto-postcode-check' ),
 				'location'          => 'address',
 				'type'              => 'text',
 				'required'          => false,
@@ -111,7 +111,7 @@ class Geoto_PC_Blocks_Checkout {
 		}
 
 		if ( '' !== (string) $fields[ self::NUMBER ] && 'NL' === $fields['country'] && ! Geoto_PC_Address::is_valid_number( $fields[ self::NUMBER ] ) ) {
-			$errors->add( 'geoto_invalid_house_number', __( 'Please enter a valid house number.', 'geoto-postcode-check-for-woocommerce' ) );
+			$errors->add( 'geoto_invalid_house_number', __( 'Please enter a valid house number.', 'geoto-postcode-check' ) );
 
 			return;
 		}

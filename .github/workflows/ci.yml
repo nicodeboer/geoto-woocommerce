@@ -35,8 +35,8 @@ jobs:
         run: for f in assets/js/*.js; do node --check "$f"; done
       - name: Versions match
         run: |
-          header=$(sed -n 's/^ \* Version: *//p' geoto-postcode-check-for-woocommerce.php)
-          constant=$(sed -n "s/^define( 'GEOTO_PC_VERSION', '\(.*\)' );/\1/p" geoto-postcode-check-for-woocommerce.php)
+          header=$(sed -n 's/^ \* Version: *//p' geoto-postcode-check.php)
+          constant=$(sed -n "s/^define( 'GEOTO_PC_VERSION', '\(.*\)' );/\1/p" geoto-postcode-check.php)
           stable=$(sed -n 's/^Stable tag: *//p' readme.txt)
           echo "header=$header constant=$constant stable=$stable"
           test "$header" = "$constant" && test "$header" = "$stable"

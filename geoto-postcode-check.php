@@ -11,7 +11,7 @@
  * Author URI:        https://geoto.nl
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       geoto-postcode-check-for-woocommerce
+ * Text Domain:       geoto-postcode-check
  * Domain Path:       /languages
  * WC requires at least: 9.9
  * WC tested up to:   11.3

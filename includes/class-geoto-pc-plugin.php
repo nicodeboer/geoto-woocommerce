@@ -23,7 +23,7 @@ class Geoto_PC_Plugin {
 		require_once GEOTO_PC_DIR . 'includes/class-geoto-pc-integration.php';
 
 		// Bundled translations; translate.wordpress.org language packs take precedence once available.
-		load_plugin_textdomain( 'geoto-postcode-check-for-woocommerce', false, dirname( plugin_basename( GEOTO_PC_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'geoto-postcode-check', false, dirname( plugin_basename( GEOTO_PC_FILE ) ) . '/languages' );
 
 		add_filter( 'woocommerce_integrations', array( __CLASS__, 'add_integration' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( GEOTO_PC_FILE ), array( __CLASS__, 'action_links' ) );
@@ -62,7 +62,7 @@ class Geoto_PC_Plugin {
 	 * @return string[]
 	 */
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::settings_url() ) . '">' . esc_html__( 'Settings', 'geoto-postcode-check-for-woocommerce' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::settings_url() ) . '">' . esc_html__( 'Settings', 'geoto-postcode-check' ) . '</a>' );
 
 		return $links;
 	}
@@ -83,9 +83,9 @@ class Geoto_PC_Plugin {
 
 		printf(
 			'<div class="notice notice-info"><p>%s <a href="%s">%s</a></p></div>',
-			esc_html__( 'Geoto Postcode Check is almost ready: add your free Geoto API key to start filling in Dutch addresses automatically.', 'geoto-postcode-check-for-woocommerce' ),
+			esc_html__( 'Geoto Postcode Check is almost ready: add your free Geoto API key to start filling in Dutch addresses automatically.', 'geoto-postcode-check' ),
 			esc_url( self::settings_url() ),
-			esc_html__( 'Add API key', 'geoto-postcode-check-for-woocommerce' )
+			esc_html__( 'Add API key', 'geoto-postcode-check' )
 		);
 	}
 
@@ -99,10 +99,10 @@ class Geoto_PC_Plugin {
 			'endpoint'   => esc_url_raw( rest_url( Geoto_PC_Rest::NAMESPACE_V1 . '/address' ) ),
 			'lockFields' => 'yes' === Geoto_PC_Settings::get( 'lock_fields' ),
 			'i18n'       => array(
-				'searching'   => __( 'Looking up address…', 'geoto-postcode-check-for-woocommerce' ),
-				'notFound'    => __( 'We could not find this address. Please check the postcode and house number.', 'geoto-postcode-check-for-woocommerce' ),
-				'unavailable' => __( 'The address could not be checked right now. Please fill in street and city yourself.', 'geoto-postcode-check-for-woocommerce' ),
-				'edit'        => __( 'Edit address manually', 'geoto-postcode-check-for-woocommerce' ),
+				'searching'   => __( 'Looking up address…', 'geoto-postcode-check' ),
+				'notFound'    => __( 'We could not find this address. Please check the postcode and house number.', 'geoto-postcode-check' ),
+				'unavailable' => __( 'The address could not be checked right now. Please fill in street and city yourself.', 'geoto-postcode-check' ),
+				'edit'        => __( 'Edit address manually', 'geoto-postcode-check' ),
 			),
 		);
 	}

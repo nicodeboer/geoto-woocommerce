@@ -44,7 +44,7 @@ class Geoto_PC_Classic_Checkout {
 	 */
 	public static function default_fields( $fields ) {
 		$fields[ self::NUMBER ] = array(
-			'label'        => __( 'House number', 'geoto-postcode-check-for-woocommerce' ),
+			'label'        => __( 'House number', 'geoto-postcode-check' ),
 			'type'         => 'text',
 			'required'     => false,
 			'hidden'       => true,
@@ -54,7 +54,7 @@ class Geoto_PC_Classic_Checkout {
 		);
 
 		$fields[ self::SUFFIX ] = array(
-			'label'        => __( 'Addition', 'geoto-postcode-check-for-woocommerce' ),
+			'label'        => __( 'Addition', 'geoto-postcode-check' ),
 			'type'         => 'text',
 			'required'     => false,
 			'hidden'       => true,
