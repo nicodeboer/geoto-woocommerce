@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Geoto Postcode Check for WooCommerce
- * Plugin URI:        https://geoto.nl/woocommerce
+ * Plugin URI:        https://github.com/nicodeboer/geoto-woocommerce
  * Description:       Dutch address autocomplete for the WooCommerce checkout: customers enter postcode and house number, Geoto fills in street and city from the official BAG register.
  * Version:           1.0.0
  * Requires at least: 6.6
@@ -12,7 +12,6 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       geoto-postcode-check
- * Domain Path:       /languages
  * WC requires at least: 9.9
  * WC tested up to:   11.3
  *
@@ -26,6 +25,7 @@ define( 'GEOTO_PC_FILE', __FILE__ );
 define( 'GEOTO_PC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GEOTO_PC_URL', plugin_dir_url( __FILE__ ) );
 
+require_once GEOTO_PC_DIR . 'includes/class-geoto-pc-rate-limiter.php';
 require_once GEOTO_PC_DIR . 'includes/class-geoto-pc-api.php';
 require_once GEOTO_PC_DIR . 'includes/class-geoto-pc-settings.php';
 require_once GEOTO_PC_DIR . 'includes/class-geoto-pc-address.php';

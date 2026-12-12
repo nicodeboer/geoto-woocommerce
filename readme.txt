@@ -1,5 +1,5 @@
 === Geoto Postcode Check for WooCommerce ===
-Contributors: geoto
+Contributors: nicodeboer
 Tags: postcode, address, netherlands, checkout, autocomplete
 Requires at least: 6.6
 Tested up to: 7.2
@@ -16,11 +16,11 @@ Dutch customers know their postcode and house number by heart. With Geoto Postco
 
 * **Fewer typos, fewer returned parcels.** Street and city always match the official spelling.
 * **Faster checkout.** Two fields instead of four.
-* **Unknown addresses are refused.** An order with a Dutch address that does not exist is stopped before payment (you can switch this off).
+* **Unknown addresses are refused.** An order with a Dutch address that Geoto reports as non-existent is stopped before payment, so the customer can correct it (you can switch this off).
 * **Works with both checkouts.** The Cart & Checkout blocks and the classic `[woocommerce_checkout]` shortcode, plus the address forms in My Account.
 * **Only for the Netherlands.** For other countries the checkout stays exactly as it is.
-* **Never blocks a sale.** If Geoto cannot be reached or your credits run out, customers simply fill in the address themselves and the order goes through.
-* **Your API key stays on your server.** The browser talks to your own shop, which asks Geoto; a per-visitor limit stops anyone from using up your credits.
+* **Fails open.** Orders are only refused for an address that Geoto confirms does not exist. If Geoto cannot be reached, your credits run out or a lookup limit is reached, customers fill in the address themselves and the order goes through.
+* **Your API key stays on your server.** The browser talks to your own shop, which asks Geoto. Every lookup the shop makes, from the checkout page or when an order is placed, counts against a per-visitor and a per-shop limit, so nobody can use up your credits.
 * **HPOS compatible.**
 
 = How it works =
@@ -59,7 +59,7 @@ Both: the Cart & Checkout blocks (the default since WooCommerce 8.3) and the cla
 
 = What happens when my credits run out? =
 
-Customers can still fill in street and city themselves and the order is accepted. Nothing is ever blocked because of Geoto being unavailable.
+Customers can still fill in street and city themselves and the order is accepted. An order is only refused when Geoto answers that the address does not exist (and only if *Block unknown addresses* is on); it is never refused because Geoto is unavailable.
 
 = Can customers change the street or city? =
 
@@ -73,9 +73,9 @@ The full street line (for example *Kalverstraat 12A*) goes into the normal *Addr
 
 Not yet: Geoto covers the Netherlands. For any other country the checkout is unchanged.
 
-= Can I change the lookup limit per visitor? =
+= How do the lookup limits work? =
 
-Each visitor can do 60 lookups per 10 minutes. Change it with the `geoto_pc_rate_limit` filter.
+Only real requests to Geoto count; an address that was looked up before is answered from the cache for free. Each visitor (IP address) can cause 60 lookups per 10 minutes and the whole shop 1,000 per hour. Above that, the checkout falls back to manual entry. Change the limits with the `geoto_pc_rate_limit` and `geoto_pc_site_rate_limit` filters. If your shop runs behind a proxy or CDN, pass the visitor's real IP address with the `geoto_pc_client_ip` filter.
 
 == Screenshots ==
 
@@ -87,4 +87,4 @@ Each visitor can do 60 lookups per 10 minutes. Change it with the `geoto_pc_rate
 == Changelog ==
 
 = 1.0.0 =
-* First release: address lookup for the block and classic checkouts and My Account, server-side check when the order is placed, Dutch translation.
+* First release: address lookup for the block and classic checkouts and My Account, server-side check when the order is placed.

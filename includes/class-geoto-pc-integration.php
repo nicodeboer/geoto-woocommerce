@@ -83,7 +83,7 @@ class Geoto_PC_Integration extends WC_Integration {
 		}
 
 		// A known address; the sandbox answers any postcode, so this works for test keys too.
-		$result = ( new Geoto_PC_Api( $key ) )->lookup( '1012JS', 1 );
+		$result = ( new Geoto_PC_Api( $key, false ) )->lookup( '1012JS', 1 );
 
 		if ( Geoto_PC_Api::UNAVAILABLE === $result['status'] ) {
 			WC_Admin_Settings::add_error(

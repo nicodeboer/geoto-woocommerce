@@ -15,12 +15,6 @@ class Geoto_PC_Rest {
 
 	const NAMESPACE_V1 = 'geoto-pc/v1';
 
-	/** Lookups allowed per visitor per window. */
-	const RATE_LIMIT = 60;
-
-	/** Rate limit window in seconds. */
-	const RATE_WINDOW = 600;
-
 	/**
 	 * Register the route.
 	 */
@@ -72,10 +66,6 @@ class Geoto_PC_Rest {
 			return self::respond( array( 'status' => 'invalid' ), 422 );
 		}
 
-		if ( self::rate_limited() ) {
-			return self::respond( array( 'status' => Geoto_PC_Api::UNAVAILABLE ), 429 );
-		}
-
 		$result = Geoto_PC_Settings::api()->lookup( $postcode, (int) $huisnummer, '' === $toevoeging ? null : $toevoeging );
 
 		if ( Geoto_PC_Api::FOUND === $result['status'] ) {
@@ -101,33 +91,7 @@ class Geoto_PC_Rest {
 		}
 
 		// Never tell the visitor why (credits, key): the checkout just falls back to manual entry.
-		return self::respond( array( 'status' => Geoto_PC_Api::UNAVAILABLE ) );
-	}
-
-	/**
-	 * Count this request against the visitor's budget.
-	 *
-	 * @return bool True when the visitor is over the limit.
-	 */
-	private static function rate_limited() {
-		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
-		$key = 'geoto_pc_rl_' . md5( $ip . '|' . (int) floor( time() / self::RATE_WINDOW ) );
-
-		/**
-		 * Filters how many lookups one visitor may do per 10 minutes.
-		 *
-		 * @param int $limit Default 60.
-		 */
-		$limit = (int) apply_filters( 'geoto_pc_rate_limit', self::RATE_LIMIT );
-		$count = (int) get_transient( $key );
-
-		if ( $count >= $limit ) {
-			return true;
-		}
-
-		set_transient( $key, $count + 1, self::RATE_WINDOW );
-
-		return false;
+		return self::respond( array( 'status' => Geoto_PC_Api::UNAVAILABLE ), isset( $result['error'] ) && 'rate_limited' === $result['error'] ? 429 : 200 );
 	}
 
 	/**

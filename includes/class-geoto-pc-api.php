@@ -31,12 +31,21 @@ class Geoto_PC_Api {
 	private $key;
 
 	/**
+	 * Whether lookups count against the visitor and shop limits.
+	 *
+	 * @var bool
+	 */
+	private $rate_limited;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param string $key Geoto API key.
+	 * @param string $key          Geoto API key.
+	 * @param bool   $rate_limited Count lookups against the limits (off only for the shop manager's key check).
 	 */
-	public function __construct( $key ) {
-		$this->key = (string) $key;
+	public function __construct( $key, $rate_limited = true ) {
+		$this->key          = (string) $key;
+		$this->rate_limited = (bool) $rate_limited;
 	}
 
 	/**
@@ -84,6 +93,13 @@ class Geoto_PC_Api {
 
 		if ( is_array( $cached ) ) {
 			return $cached;
+		}
+
+		if ( $this->rate_limited && ! Geoto_PC_Rate_Limiter::allow() ) {
+			return array(
+				'status' => self::UNAVAILABLE,
+				'error'  => 'rate_limited',
+			);
 		}
 
 		$query = array(

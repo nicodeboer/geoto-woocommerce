@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T00:39:44+00:00\n"
+"POT-Creation-Date: 2026-12-12T15:31:46+00:00\n"
 "Project-Id-Version: Geoto Postcode Check for WooCommerce 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/geoto-postcode-check\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/geoto-woocommerce\n"
 "X-Domain: geoto-postcode-check\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: geoto-postcode-check.php:4
-msgid "https://geoto.nl/woocommerce"
+msgid "https://github.com/nicodeboer/geoto-woocommerce"
 msgstr ""
 
 #. Description of the plugin
@@ -121,30 +121,30 @@ msgstr ""
 msgid "Geoto did not accept the request (%s). Check the API key and your credits."
 msgstr ""
 
-#: includes/class-geoto-pc-plugin.php:65
+#: includes/class-geoto-pc-plugin.php:62
 msgid "Settings"
 msgstr ""
 
-#: includes/class-geoto-pc-plugin.php:86
+#: includes/class-geoto-pc-plugin.php:83
 msgid "Geoto Postcode Check is almost ready: add your free Geoto API key to start filling in Dutch addresses automatically."
 msgstr ""
 
-#: includes/class-geoto-pc-plugin.php:88
+#: includes/class-geoto-pc-plugin.php:85
 msgid "Add API key"
 msgstr ""
 
-#: includes/class-geoto-pc-plugin.php:102
+#: includes/class-geoto-pc-plugin.php:99
 msgid "Looking up address…"
 msgstr ""
 
-#: includes/class-geoto-pc-plugin.php:103
+#: includes/class-geoto-pc-plugin.php:100
 msgid "We could not find this address. Please check the postcode and house number."
 msgstr ""
 
-#: includes/class-geoto-pc-plugin.php:104
+#: includes/class-geoto-pc-plugin.php:101
 msgid "The address could not be checked right now. Please fill in street and city yourself."
 msgstr ""
 
-#: includes/class-geoto-pc-plugin.php:105
+#: includes/class-geoto-pc-plugin.php:102
 msgid "Edit address manually"
 msgstr ""

@@ -22,9 +22,6 @@ class Geoto_PC_Plugin {
 
 		require_once GEOTO_PC_DIR . 'includes/class-geoto-pc-integration.php';
 
-		// Bundled translations; translate.wordpress.org language packs take precedence once available.
-		load_plugin_textdomain( 'geoto-postcode-check', false, dirname( plugin_basename( GEOTO_PC_FILE ) ) . '/languages' );
-
 		add_filter( 'woocommerce_integrations', array( __CLASS__, 'add_integration' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( GEOTO_PC_FILE ), array( __CLASS__, 'action_links' ) );
 		add_action( 'rest_api_init', array( 'Geoto_PC_Rest', 'register_routes' ) );

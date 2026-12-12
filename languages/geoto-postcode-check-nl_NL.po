@@ -23,7 +23,7 @@ msgstr "Geoto Postcode Check voor WooCommerce"
 
 #. Plugin URI of the plugin
 #: geoto-postcode-check.php:4
-msgid "https://geoto.nl/woocommerce"
+msgid "https://github.com/nicodeboer/geoto-woocommerce"
 msgstr ""
 
 #. Description of the plugin
