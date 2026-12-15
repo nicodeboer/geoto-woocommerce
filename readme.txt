@@ -4,7 +4,7 @@ Tags: postcode, address, netherlands, checkout, autocomplete
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,9 @@ Only real requests to Geoto count; an address that was looked up before is answe
 4. Settings under WooCommerce → Settings → Integration.
 
 == Changelog ==
+
+= 1.0.1 =
+* Plugin URI now points to the plugin page on geoto.nl.
 
 = 1.0.0 =
 * First release: address lookup for the block and classic checkouts and My Account, server-side check when the order is placed.
